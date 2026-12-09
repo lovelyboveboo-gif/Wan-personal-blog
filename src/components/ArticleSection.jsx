@@ -1,4 +1,6 @@
 import { ChevronDown, Search } from "lucide-react";
+import BlogCard from "./BlogCard";
+import { blogPosts } from "../data/blogPosts";
 
 // รายชื่อหมวดหมู่ เก็บเป็น array แล้วใช้ .map() สร้างปุ่ม/ตัวเลือก จะได้ไม่ต้องเขียนซ้ำหลายรอบ
 const categories = ["Highlight", "Cat", "Inspiration", "General"];
@@ -69,6 +71,74 @@ function ArticleSection() {
             />
           </div>
         </div>
+      </div>
+
+      {/* ===== รายการบทความ =====
+          CSS Grid: มือถือ 1 คอลัมน์ (grid-cols-1), จอใหญ่ 2 คอลัมน์ (md:grid-cols-2)
+          ดึงข้อมูลแต่ละบทความจาก blogPosts ด้วย index [0]-[5] แล้วส่งเข้า BlogCard ผ่าน props
+          blogPosts[i] && (...) = แสดงการ์ดเฉพาะเมื่อมีบทความนั้นจริง ถ้าไม่มีจะไม่แสดง (กันหน้าจอขาว) */}
+      <div className="mt-12 grid grid-cols-1 gap-x-5 gap-y-12 px-6 md:grid-cols-2 md:px-0">
+        {blogPosts[0] && (
+          <BlogCard
+            image={blogPosts[0].image}
+            category={blogPosts[0].category}
+            title={blogPosts[0].title}
+            description={blogPosts[0].description}
+            author={blogPosts[0].author}
+            date={blogPosts[0].date}
+          />
+        )}
+        {blogPosts[1] && (
+          <BlogCard
+            image={blogPosts[1].image}
+            category={blogPosts[1].category}
+            title={blogPosts[1].title}
+            description={blogPosts[1].description}
+            author={blogPosts[1].author}
+            date={blogPosts[1].date}
+          />
+        )}
+        {blogPosts[2] && (
+          <BlogCard
+            image={blogPosts[2].image}
+            category={blogPosts[2].category}
+            title={blogPosts[2].title}
+            description={blogPosts[2].description}
+            author={blogPosts[2].author}
+            date={blogPosts[2].date}
+          />
+        )}
+        {blogPosts[3] && (
+          <BlogCard
+            image={blogPosts[3].image}
+            category={blogPosts[3].category}
+            title={blogPosts[3].title}
+            description={blogPosts[3].description}
+            author={blogPosts[3].author}
+            date={blogPosts[3].date}
+            imagePosition="object-bottom" // รูปนี้แมวอยู่ล่างสุดของภาพ เลยให้ตัดรูปชิดด้านล่าง
+          />
+        )}
+        {blogPosts[4] && (
+          <BlogCard
+            image={blogPosts[4].image}
+            category={blogPosts[4].category}
+            title={blogPosts[4].title}
+            description={blogPosts[4].description}
+            author={blogPosts[4].author}
+            date={blogPosts[4].date}
+          />
+        )}
+        {blogPosts[5] && (
+          <BlogCard
+            image={blogPosts[5].image}
+            category={blogPosts[5].category}
+            title={blogPosts[5].title}
+            description={blogPosts[5].description}
+            author={blogPosts[5].author}
+            date={blogPosts[5].date}
+          />
+        )}
       </div>
     </section>
   );
