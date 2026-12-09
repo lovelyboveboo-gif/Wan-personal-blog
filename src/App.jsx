@@ -1,15 +1,15 @@
 import { NavBar } from "./components/NavBar";
 import { HeroSection } from "./components/HeroSection";
-
+import { Footer } from "./components/Footer";
+import ArticleSection from "./components/ArticleSection";
 
 function App() {
   return (
     <div>
       <NavBar />
       <HeroSection />
-        <section>
-            <h1>My First React App on Vite</h1>
-        </section>
+      <ArticleSection />
+      <Footer />
     </div>
   )
 }
